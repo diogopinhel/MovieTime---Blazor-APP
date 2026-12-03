@@ -1,0 +1,83 @@
+﻿@inherits LayoutComponentBase
+@implements IDisposable
+@inject FavoritesService FavoritesService
+
+<div class="d-flex flex-column h-100">
+    <TopNavMenu />
+    <main class="flex-grow-1 d-flex flex-column">
+        <div class="body-layout flex-grow-1 d-flex flex-column">@Body</div>
+    </main>
+    <footer class="flex-shrink-0">
+        <Footer />
+    </footer>
+</div>
+
+@if (favoriteNotification is not null)
+{
+    <div class="favorite-notification" role="status" aria-live="polite">
+        <i class="bi bi-heart-fill" aria-hidden="true"></i>
+        <span>@favoriteNotification</span>
+        <button type="button" class="btn-close" aria-label="Fechar notificação" @onclick="DismissNotification"></button>
+    </div>
+}
+
+@code {
+    private string? favoriteNotification;
+    private CancellationTokenSource? notificationTimer;
+
+    protected override void OnInitialized()
+    {
+        FavoritesService.FavoriteChanged += ShowFavoriteNotification;
+    }
+
+    private void ShowFavoriteNotification(Movie movie, bool isFavorite)
+    {
+        favoriteNotification = isFavorite
+            ? $"Filme \"{movie.Title}\" adicionado aos favoritos!"
+            : $"Filme \"{movie.Title}\" removido dos favoritos!";
+
+        notificationTimer?.Cancel();
+        var timer = new CancellationTokenSource();
+        notificationTimer = timer;
+        _ = HideNotificationAfterDelayAsync(timer);
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    private async Task HideNotificationAfterDelayAsync(CancellationTokenSource timer)
+    {
+        try
+        {
+            await Task.Delay(TimeSpan.FromSeconds(4), timer.Token);
+            await InvokeAsync(() =>
+            {
+                if (ReferenceEquals(notificationTimer, timer))
+                {
+                    favoriteNotification = null;
+                    notificationTimer = null;
+                    StateHasChanged();
+                }
+            });
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        finally
+        {
+            timer.Dispose();
+        }
+    }
+
+    private void DismissNotification()
+    {
+        favoriteNotification = null;
+        notificationTimer?.Cancel();
+        notificationTimer = null;
+    }
+
+    public void Dispose()
+    {
+        FavoritesService.FavoriteChanged -= ShowFavoriteNotification;
+        notificationTimer?.Cancel();
+        notificationTimer?.Dispose();
+    }
+}

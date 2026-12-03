@@ -1,0 +1,68 @@
+﻿<nav class="navbar navbar-expand-lg navStyle" data-bs-theme="dark">
+    <div class="container-xxl">
+        <a href="/" class="me-3" aria-label="Back to MovieTime landing page">
+            <img src="/images/movietime-logo.png" height="40" alt="MovieTime" />
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle Navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <!--Menu Links-->
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav nav-links mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <NavLink class="nav-link" href="/" Match="NavLinkMatch.All">Home</NavLink>
+                </li>
+                <li class="nav-item dropdown movie-time-menu">
+                    <div class="d-flex align-items-center movie-time-link-group">
+                        <NavLink class="nav-link" href="/movie-time" Match="NavLinkMatch.All">Movie Time</NavLink>
+                        <button class="nav-link dropdown-toggle dropdown-toggle-split" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Choose a movie genre"></button>
+                    </div>
+                    <ul class="dropdown-menu">
+                        <li><NavLink class="dropdown-item" href="/movie-time">Action</NavLink></li>
+                        <li><NavLink class="dropdown-item" href="/movie-time">Comedy</NavLink></li>
+                        <li><NavLink class="dropdown-item" href="/movie-time">Science Fiction</NavLink></li>
+                        <li><NavLink class="dropdown-item" href="/movie-time">Romance</NavLink></li>
+                        <li><NavLink class="dropdown-item" href="/movie-time">Drama</NavLink></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <NavLink class="nav-link" href="/popular">Popular</NavLink>
+                </li>
+                <li class="nav-item">
+                    <NavLink class="nav-link" href="/favorites">Favorites</NavLink>
+                </li>
+                <li class="nav-item">
+                    <NavLink class="nav-link" href="/themes">Themes</NavLink>
+                </li>
+            </ul>
+            <form class="navbar-search" role="search">
+                <InputText class="form-control" type="search"
+                           placeholder="Search movies..." aria-label="Search movies" name="query" @bind-Value="Query" />
+                <button class="btn" type="button">
+                    Search
+                </button>
+            </form>
+            <ul class="navbar-nav language-nav mb-2 mb-lg-0">
+                <li class="nav-item dropdown language-menu">
+                    <button class="nav-link dropdown-toggle language-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Select language">
+                        <i class="bi bi-globe2" aria-hidden="true"></i>
+                        <span>EN</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><button class="dropdown-item active" type="button" aria-current="true">English</button></li>
+                        <li><button class="dropdown-item" type="button" disabled>Português <span class="language-coming-soon">Coming soon</span></button></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+@code{
+private string Query { get; set; } = string.Empty;
+
+    private void HandleSearch()
+    {
+        // Implement search functionality here
+        nav.NavigateTo("/search?);
+}   

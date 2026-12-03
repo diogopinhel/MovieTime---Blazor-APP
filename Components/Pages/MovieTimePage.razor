@@ -1,0 +1,108 @@
+﻿@page "/movie-time"
+
+@inject TMDBService TMDBService
+
+
+<PageTitle>Movie Time</PageTitle>
+
+<div class="container-xxl movie-page py-4">
+    <div class="movie-page-toolbar mb-4">
+        <header class="movie-page-heading">
+            <h1>Now Playing</h1>
+            <p class="lead mb-0">Movies that are currently playing</p>
+        </header>
+
+        <section class="movie-filters" aria-label="Movie filters preview">
+            <div class="movie-filters-header">
+                <div>
+                    <h2>Find your next movie</h2>
+                    <p>Search and refine the movies you want to watch.</p>
+                </div>
+                <span class="filters-coming-soon">Filters coming soon</span>
+            </div>
+
+            <div class="movie-filter-grid">
+                <div class="filter-field">
+                    <label for="movie-genre">Genre</label>
+                    <select id="movie-genre" class="form-select" disabled>
+                        <option selected>All genres</option>
+                        <option>Action</option>
+                        <option>Comedy</option>
+                        <option>Drama</option>
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="movie-sort">Sort by</label>
+                    <select id="movie-sort" class="form-select" disabled>
+                        <option selected>Popularity</option>
+                        <option>Rating</option>
+                        <option>Title A-Z</option>
+                        <option>Title Z-A</option>
+                        <option>Release date</option>
+                    </select>
+                </div>
+
+                <div class="filter-field filter-release-date">
+                    <label>Release date</label>
+                    <div class="date-range">
+                        <input type="date" class="form-control" aria-label="Release date from" disabled />
+                        <span>to</span>
+                        <input type="date" class="form-control" aria-label="Release date to" disabled />
+                    </div>
+                </div>
+
+                <button type="button" class="btn clear-filters" disabled>
+                    <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+                    Clear filters
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        @if (nowPlayingMovies is null)
+        {
+            <div class="d-flex justify-content-center align-items-center">
+                @if (isLoading)
+                {
+                    <h2 class="text-muted">Loading Now Playing movies...</h2>
+                }
+                else
+                {
+                    <h2 class="text-muted">Failed to load Now Playing movies.</h2>
+                }
+            </div>
+        }else 
+        {
+            @foreach (var movie in nowPlayingMovies.Results)
+            {
+                <div class="col">
+                    <MovieCard Movie="@movie" />
+                </div>
+            }
+        }
+    </div>
+</div>
+
+@code {
+    private MovieListResponse? nowPlayingMovies;
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            isLoading = true;
+            nowPlayingMovies = await TMDBService.GetNowPlayingMovies();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+}

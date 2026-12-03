@@ -1,0 +1,145 @@
+.movieCard {
+    overflow: hidden;
+    border: 1px solid rgba(255, 201, 40, .18);
+    border-radius: .6rem;
+    background: #141414;
+    color: #f5f5f5;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .22);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.movieCard:hover {
+    z-index: 1;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .35);
+}
+
+.movie-poster-wrap {
+    position: relative;
+    overflow: hidden;
+    background: #222;
+}
+
+.movie-poster {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+.movieCard:hover .movie-poster {
+    transform: scale(1.035);
+}
+
+.movie-rating {
+    position: absolute;
+    right: .75rem;
+    bottom: .75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .4rem .6rem;
+    border: 1px solid rgba(255, 193, 7, .35);
+    border-radius: 999px;
+    background: rgba(15, 15, 15, .9);
+    color: #ffc107;
+    font-size: .9rem;
+    font-weight: 700;
+    backdrop-filter: blur(6px);
+}
+
+.movie-rating i {
+    font-size: .8rem;
+}
+
+.movieCard .card-body {
+    min-height: 7rem;
+    padding: 1rem;
+}
+
+.movieCard .card-title {
+    margin-bottom: .65rem;
+    font-size: 1.15rem;
+}
+
+.movie-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem .75rem;
+    color: rgba(255, 255, 255, .68);
+    font-size: .82rem;
+}
+
+.movie-release {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+}
+
+.movie-release i {
+    color: #ffc107;
+}
+
+.movie-vote-count {
+    color: rgba(255, 255, 255, .5);
+}
+
+.movie-overview {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: .85rem 0 0;
+    color: rgba(255, 255, 255, .72);
+    font-size: .84rem;
+    line-height: 1.45;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+.movieCard .card-footer {
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    background: transparent;
+    padding: .75rem;
+}
+
+.movieCard .btn {
+    white-space: nowrap;
+    font-size: .82rem;
+}
+
+.movieCard .favorite-toggle {
+    flex: 0 0 2.75rem;
+    padding: .375rem;
+    border: 1px solid rgba(255, 193, 7, .55);
+    color: #ffc107;
+    background: transparent;
+    font-size: 1.15rem;
+    line-height: 1;
+}
+
+.movieCard .favorite-toggle:hover,
+.movieCard .favorite-toggle:focus-visible {
+    border-color: #ffc107;
+    color: #ffc107;
+    background: rgba(255, 193, 7, .1);
+}
+
+.movieCard .favorite-toggle.is-favorite {
+    border-color: #ffc107;
+    color: #ffc107;
+}
+
+.movieCard .favorite-toggle:disabled {
+    opacity: .7;
+}
+
+@media (max-width: 1199.98px) {
+    .movieCard .btn {
+        padding: .375rem .45rem;
+        font-size: .75rem;
+    }
+
+    .movieCard .favorite-toggle {
+        font-size: 1.15rem;
+    }
+}

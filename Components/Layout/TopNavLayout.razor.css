@@ -1,0 +1,32 @@
+/* CSS for TopNavLayout component */
+.body-layout {
+    font-size: 1.5rem;
+    padding-top: 40px;
+}
+
+.favorite-notification {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1080;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    width: min(28rem, calc(100vw - 2rem));
+    padding: .9rem 1rem;
+    border: 1px solid rgba(0, 0, 0, .12);
+    border-radius: .5rem;
+    color: #212121;
+    background: #ffc107;
+    box-shadow: 0 .5rem 1.25rem rgba(0, 0, 0, .25);
+    font-size: 1rem;
+}
+
+.favorite-notification > .bi {
+    flex: 0 0 auto;
+}
+
+.favorite-notification .btn-close {
+    flex: 0 0 auto;
+    margin-left: auto;
+}

@@ -1,0 +1,103 @@
+﻿@implements IDisposable
+@inject FavoritesService FavoritesService
+
+@if (Movie is not null)
+{
+    <article class="movieCard card h-100">
+        <div class="movie-poster-wrap">
+            <img src="@Movie.PosterPath" alt="Poster for @Movie.Title" class="card-img-top movie-poster" loading="lazy" />
+            @if (Movie.VoteCount > 0)
+            {
+                <div class="movie-rating" aria-label="TMDB rating @Movie.VoteAverage.ToString("0.0") out of 10">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                    <span>@Movie.VoteAverage.ToString("0.0")</span>
+                </div>
+            }
+        </div>
+        <div class="card-body d-flex flex-column">
+            <h2 class="card-title fw-bold">@Movie.Title</h2>
+            <div class="movie-meta">
+                @{
+                    var parsed = DateTime.TryParse(Movie.ReleaseDate, out var releaseDate);
+                }
+                <span class="movie-release">
+                    <i class="bi bi-calendar3" aria-hidden="true"></i>
+                    @(parsed ? releaseDate.ToString("dd MMM yyyy") : "Release date unavailable")
+                </span>
+                @if (Movie.VoteCount > 0)
+                {
+                    <span class="movie-vote-count">@Movie.VoteCount.ToString("N0") votes</span>
+                }
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Movie.Overview))
+            {
+                <p class="movie-overview">@Movie.Overview</p>
+            }
+        </div>
+        <div class="card-footer d-flex align-items-center gap-2">
+            <button type="button"
+                    class="btn favorite-toggle @(IsFavorite ? "is-favorite" : string.Empty)"
+                    aria-label="@(IsFavorite ? $"Remover {Movie.Title} dos favoritos" : $"Adicionar {Movie.Title} aos favoritos")"
+                    aria-pressed="@IsFavorite"
+                    title="@(IsFavorite ? "Remover dos favoritos" : "Adicionar aos favoritos")"
+                    disabled="@isUpdating"
+                    @onclick="HandleToggleFavorite">
+                <i class="bi @(IsFavorite ? "bi-heart-fill" : "bi-heart")" aria-hidden="true"></i>
+            </button>
+            <a href="moviedetail" class="btn btn-warning flex-grow-1">More Info</a>
+        </div>
+    </article>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public Movie? Movie { get; set; }
+
+    private bool IsFavorite { get; set; }
+    private bool isUpdating;
+
+    protected override void OnInitialized()
+    {
+        FavoritesService.FavoriteChanged += HandleFavoriteChanged;
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Movie is not null)
+        {
+            IsFavorite = await FavoritesService.IsFavorite(Movie.Id);
+        }
+    }
+
+    private async Task HandleToggleFavorite()
+    {
+        if (Movie is null)
+        {
+            return;
+        }
+
+        isUpdating = true;
+        try
+        {
+            IsFavorite = await FavoritesService.ToggleFavorite(Movie);
+        }
+        finally
+        {
+            isUpdating = false;
+        }
+    }
+
+    private void HandleFavoriteChanged(Movie movie, bool isFavorite)
+    {
+        if (Movie?.Id == movie.Id)
+        {
+            IsFavorite = isFavorite;
+            _ = InvokeAsync(StateHasChanged);
+        }
+    }
+
+    public void Dispose()
+    {
+        FavoritesService.FavoriteChanged -= HandleFavoriteChanged;
+    }
+}

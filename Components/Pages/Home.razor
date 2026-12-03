@@ -1,0 +1,50 @@
+﻿@page "/"
+@layout HomeLayout
+
+<PageTitle>MovieTime | Discover your next favorite movie</PageTitle>
+
+<main class="home-page">
+    <section class="hero-section">
+        <div class="hero-backdrop" aria-hidden="true"></div>
+        <div class="container-xxl hero-content">
+            <div class="hero-copy">
+                <p class="hero-eyebrow">YOUR NEXT MOVIE NIGHT STARTS HERE</p>
+                @* Word rotation is paused for now; keep the headline on “Waiting”. *@
+                <h1>There's always<br />a story <span class="hero-highlight">Waiting</span></h1>
+                <p class="hero-description">
+                    Discover movies, explore the details, and save your favorites all in one place.
+                    Find the perfect movie for tonight with MovieTime.
+                </p>
+                <div class="hero-actions">
+                    <a class="btn hero-primary" href="/movie-time">
+                        Explore movies <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </a>
+                    <a class="hero-secondary" href="#about">Discover MovieTime <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+                </div>
+                <p class="hero-attribution">Movie information provided by <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">The Movie Database (TMDB)</a>.</p>
+            </div>
+        </div>
+        <div class="hero-bottom-fade" aria-hidden="true"></div>
+    </section>
+
+    <section class="intro-section" id="about">
+        <div class="container-xxl">
+            <p class="intro-eyebrow">MADE FOR MOVIE LOVERS</p>
+            <h2>Your next unforgettable movie is waiting.</h2>
+            <div class="intro-features">
+                <div class="intro-feature">
+                    <i class="bi bi-camera-reels" aria-hidden="true"></i>
+                    <span>Discover new movies</span>
+                </div>
+                <div class="intro-feature">
+                    <i class="bi bi-bookmark-heart" aria-hidden="true"></i>
+                    <span>Save your favorites</span>
+                </div>
+                <div class="intro-feature">
+                    <i class="bi bi-play-btn" aria-hidden="true"></i>
+                    <span>Explore trailers and details</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
